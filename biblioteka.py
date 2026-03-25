@@ -12,7 +12,7 @@ class Biblioteka:
         autor = input("Podaj autora książki: ")
         ksiazka = Ksiazka(tytul, autor)
         self.ksiazki.append(ksiazka)
-
+#zmiana
     def zarejestruj_klienta(self):
         imie = input("Podaj imię: ")
         nazwisko = input("Podaj nazwisko: ")
