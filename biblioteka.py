@@ -1,11 +1,12 @@
 from datetime import datetime, date, timezone, timedelta
 from ksiazka import Ksiazka
 from klient import Klient
+
 import uuid
 class Biblioteka:
     def __init__(self):
-        self.ksiazki = []
-        self.klienci = []
+        self.ksiazki = [Ksiazka('Bajki','Andrzej Nowak')]
+        self.klienci = [Klient('Janusz', 'Kowalski')]
 
     def dodaj_ksiazke(self):
         tytul = input("Podaj tytuł książki: ")
@@ -29,7 +30,32 @@ class Biblioteka:
 
 #####################
 
-    def wypozycz_ksiazke(self, klient_id, ksiazka_id):
+    def wypozycz_ksiazke(self):
+        self.wyswietl_wszystkich_klientow()
+        klient_id_lista = [klient.klient_id for klient in self.klienci]
+
+        while True:
+            try:
+                klient_id = int(input("Podaj ID klienta: "))
+                if klient_id in klient_id_lista:
+                    break
+                else:
+                    print("Nie ma takiego ID. Spróbuj ponownie.")
+            except:
+                print('ID klienta musi być numerem.')
+
+        self.wyswietl_wszystkie_ksiazki()
+        ksiazka_id_lista = [ksiazka.ksiazka_id for ksiazka in self.ksiazki]
+
+        while True:
+            try:
+                ksiazka_id = int(input("Podaj ID książki: "))
+                if ksiazka_id in ksiazka_id_lista:
+                    break
+                else:
+                    print("Nie ma takiego ID. Spróbuj ponownie.")
+            except ValueError:
+                print('ID książki musi być numerem.')
 
         # 1. znajdź klienta
         klient = next((k for k in self.klienci if k.klient_id == klient_id), None)

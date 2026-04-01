@@ -12,6 +12,7 @@ Wybierz opcję:
 2. Wyświetl dostępne książki - b 
 3. Dodaj klienta - c
 4. Dodaj książkę - d
+X. Wypożycz książkę - e
 5. Wyjdź - q
     """)
     user_choice = input("Twój wybór: ")
@@ -23,6 +24,8 @@ Wybierz opcję:
         biblioteka.zarejestruj_klienta()
     elif user_choice == 'd': #dodaj książkę
         biblioteka.dodaj_ksiazke()
+    elif user_choice == 'e': #wypożycz książkę
+        biblioteka.wypozycz_ksiazke()
     elif user_choice == 'q':
         break
     else:
