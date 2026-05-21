@@ -60,9 +60,9 @@ class Biblioteka:
 
         return ksiazka
 
-    def dodaj_ksiazke(self):
-        tytul = input("Podaj tytuł książki: ")
-        autor = input("Podaj autora książki: ")
+    def dodaj_ksiazke(self, tytul, autor):
+        # tytul = input("Podaj tytuł książki: ")
+        # autor = input("Podaj autora książki: ")
         ksiazka = Ksiazka(tytul = tytul, autor = autor)
         self.db.add(ksiazka) #zastępujemy appenda
         self.db.commit()
@@ -73,10 +73,10 @@ class Biblioteka:
     #     klient = Klient(imie, nazwisko)
     #     self.klienci.append(klient)
 
-    def zarejestruj_klienta(self):
+    def zarejestruj_klienta(self, imie, nazwisko):
 
-        imie = input("Podaj imię: ")
-        nazwisko = input("Podaj nazwisko: ")
+        # imie = input("Podaj imię: ")
+        # nazwisko = input("Podaj nazwisko: ")
         klient = Klient(imie = imie, nazwisko = nazwisko)
         self.db.add(klient)
         self.db.commit()
@@ -114,12 +114,8 @@ class Biblioteka:
         # klient = next((k for k in self.klienci if k.klient_id == klient_id), None)
         #klient = next((k for k in self.db.query(Klient).all() if k.id == klient_id), None)
 
-
-
         # 2. znajdź książkę
         # ksiazka = next((k for k in self.ksiazki if k.ksiazka_id == ksiazka_id), None)
-
-
 
         # 3. sprawdź dostępność
         if not ksiazka.dostepna:
@@ -217,24 +213,51 @@ class Biblioteka:
     def wyswietl_wszystkich_klientow(self):
 
         klienci = self.db.query(Klient).all()
+        # for klient in klienci:
+        #     print(f'ID: {klient.id}, imię: {klient.imie}, nazwisko: {klient.nazwisko}')
+        result = ''
         for klient in klienci:
-            print(f'ID: {klient.id}, imię: {klient.imie}, nazwisko: {klient.nazwisko}')
+            result += f'ID: {klient.id}, imię: {klient.imie}, nazwisko: {klient.nazwisko}\n'
+        return result
 
     # def wyswietl_wszystkie_ksiazki(self):
     #     for ksiazka in self.ksiazki:
     #         ksiazka.wydrukuj_info_o_ksiazce()
     #         print()
-    def wyswietl_wszystkie_ksiazki(self):
+    def wyswietl_wszystkie_ksiazki(self, filter = False):
         ksiazki = self.db.query(Ksiazka).all()
+        result = ''
+        if filter:
+            result = "Lista dostępnych książek:\n"
+            for ksiazka in ksiazki:
+                if ksiazka.dostepna:
+                    result += (
 
-        for ksiazka in ksiazki:
-            print(
-                f'ID : {ksiazka.id}, '
-                f'tytuł: {ksiazka.tytul}, '
-                f'autor: {ksiazka.autor}, '
-                f'status: {"Dostępna" if ksiazka.dostepna else "Niedostępna"}, '
-                f'data zwrotu: {ksiazka.data_zwrotu.strftime("%Y-%m-%d") if ksiazka.data_zwrotu else "Nie dotyczy"}'
-            )
+                        f'ID : {ksiazka.id}, '
+                        f'tytuł: {ksiazka.tytul}, '
+                        f'autor: {ksiazka.autor}, '
+                        f'status: {"Dostępna" if ksiazka.dostepna else "Niedostępna"}, '
+                        f'data zwrotu: {ksiazka.data_zwrotu.strftime("%Y-%m-%d") if ksiazka.data_zwrotu else "Nie dotyczy"}\n'
+                    )
+        else:
+            for ksiazka in ksiazki:
+                result += (
+                    f'ID : {ksiazka.id}, '
+                    f'tytuł: {ksiazka.tytul}, '
+                    f'autor: {ksiazka.autor}, '
+                    f'status: {"Dostępna" if ksiazka.dostepna else "Niedostępna"}, '
+                    f'data zwrotu: {ksiazka.data_zwrotu.strftime("%Y-%m-%d") if ksiazka.data_zwrotu else "Nie dotyczy"}\n'
+                )
+        return result
+
+        # for ksiazka in ksiazki:
+        #     print(
+        #         f'ID : {ksiazka.id}, '
+        #         f'tytuł: {ksiazka.tytul}, '
+        #         f'autor: {ksiazka.autor}, '
+        #         f'status: {"Dostępna" if ksiazka.dostepna else "Niedostępna"}, '
+        #         f'data zwrotu: {ksiazka.data_zwrotu.strftime("%Y-%m-%d") if ksiazka.data_zwrotu else "Nie dotyczy"}'
+        #     )
 ###tutaj zawęzić, żeby potem w zwroc_ksiazke wyswietlal tylko te, które nie maja Dostepna = True
     def wyswietl_wypozyczone_ksiazki(self, klient):
         if not klient.wypozyczone_ksiazki:
